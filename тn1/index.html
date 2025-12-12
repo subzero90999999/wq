@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>email</title>
+    <style>
+        :root {
+            --bad: #e53e3e;
+            --good: #2f855a;
+            --muted: #6b7280
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f7fafc;
+            padding: 24px
+        }
+
+        .card {
+            background: #fff;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            width: 100%;
+            max-width: 520px
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0 0 12px
+        }
+
+        p.lead {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        input[type="text"] {
+            font-size: 16px;
+            padding: 12px 14px;
+            border: 2px solid #e6edf3;
+            border-radius: 10px;
+            outline: none;
+            transition: box-shadow .18s ease, border-color .18s ease, transform .12s ease
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            transform: translateY(-1px)
+        }
+
+        .hint {
+            font-size: 13px;
+            height: 18px;
+            line-height: 18px;
+            color: var(--muted);
+            transition: color .12s ease
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        button {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 0;
+            background: #1f2937;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity .12s ease, transform .08s ease
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        .is-valid input[type="text"] {
+            border-color: var(--good);
+            box-shadow: 0 6px 18px rgba(46, 133, 89, 0.12)
+        }
+
+        .is-valid .hint {
+            color: var(--good)
+        }
+
+        .is-invalid input[type="text"] {
+            border-color: var(--bad)
+        }
+
+        .is-invalid .hint {
+            color: var(--bad)
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <h1>Проверка e-mail</h1>
+        <p class="lead">Введите e-mail. Пока он некорректен — кнопка неактивна, показывается подсказка.</p>
+
+        <form id="emailForm" novalidate>
+            <div id="fieldWrap" class="field">
+                <label for="email">E-mail</label>
+                <input id="email" type="text" autocomplete="off" placeholder="example@domain.com" />
+                <div id="hint" class="hint">&nbsp;</div>
+            </div>
+
+            <div class="controls">
+                <button id="sendBtn" type="submit" disabled>Отправить</button>
+                <div class="small">Правила проверки: без пробелов, 1 @, корректный локал и домен.</div>
+            </div>
+        </form>
+    </main>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
